@@ -149,10 +149,12 @@ def test_comments_and_heredoc_bodies_do_not_hide_a_push():
 
 
 def test_powershell_paths_keep_their_backslashes():
+    # A drive path is absolute on Windows and relative elsewhere, so join it the way the system does.
+    kept = Path("/work", r"D:\src\repo")
     action = parse(r"git -C D:\src\repo push origin main", "/work", powershell=True)[0]
-    assert Path(action.cwd) == Path(r"D:\src\repo")
+    assert Path(action.cwd) == kept
     action = parse(r"cd D:\src\repo; git push", "/work", powershell=True)[0]
-    assert Path(action.cwd) == Path(r"D:\src\repo")
+    assert Path(action.cwd) == kept
 
 
 def test_wrapper_options_that_take_a_value_are_skipped():
