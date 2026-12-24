@@ -47,11 +47,16 @@ at the moment of action: the push itself.
 
 ## Quick start (two minutes; offline after the clone and the install)
 
+You need Python 3.11 or newer: check with `python3 --version`, because the one that comes with a Mac's developer
+tools can be older. On Ubuntu or Debian, run `sudo apt install python3-venv` once first. On Windows, run these in Git Bash (it comes
+with Git), where the two lines that make and turn on the environment are `python -m venv .venv` and
+`. .venv/Scripts/activate`.
+
 ```
 git clone https://github.com/RobBrautigam/public-repo-guard
 cd public-repo-guard
-python -m venv .venv
-. .venv/bin/activate        # Windows: .venv\Scripts\activate
+python3 -m venv .venv
+. .venv/bin/activate
 pip install -e ".[dev]"
 python examples/demo.py
 pytest
